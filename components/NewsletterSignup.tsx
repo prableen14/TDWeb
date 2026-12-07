@@ -8,6 +8,6 @@ export default function NewsletterSignup(){
  <label className="block text-sm font-semibold">Postal code<input required name="postal" maxLength={7} autoComplete="postal-code" className="mt-1 w-full rounded-xl border border-black/20 bg-white p-3 uppercase" placeholder="M5G"/><span className="block mt-1 font-normal text-black/60">We only store the first three characters.</span></label>
  <label className="flex items-start gap-2 text-sm"><input required name="consent" type="checkbox" className="mt-1"/>I agree to receive weekly promotional emails from Toronto Discounts about local deals, freebies and events. I can unsubscribe anytime.</label>
  <button disabled={busy} className="w-full rounded-full bg-black p-3 font-semibold text-white disabled:opacity-50">{busy?'Subscribing…':'Subscribe for free'}</button>
- <p role="status" className="text-sm">{message}</p>
+ <div role="status" aria-live="polite">{message && (message.startsWith("You're on the list!") ? <div className="rounded-xl border border-green-300 bg-green-50 p-4 text-green-900"><p className="text-lg font-bold">✓ You're on the list!</p><p className="mt-1 text-sm">Thank you for subscribing.</p></div> : <p className="text-sm font-medium text-red-800">{message}</p>)}</div>
  </form>
 }

@@ -1,0 +1,124 @@
+{
+  "finds": [
+    {
+      "title": "Regent Park Winter Fest – Free Toys and Holiday Photos",
+      "slug": "regent-park-winter-fest-2026",
+      "type": "freebie",
+      "startDate": "2026-12-09T16:00:00-05:00",
+      "endDate": "2026-12-09T21:00:00-05:00",
+      "description": "Celebrate the holidays at Daniels Spectrum, 585 Dundas Street East, with live performances, a local market, family activities, free photo prints and a toy giveaway for children and families.",
+      "summary": "Celebrate the holidays at Daniels Spectrum, 585 Dundas Street East, with live performances, a local market, family activities, free photo prints and a toy giveaway for children and families.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Toys are available while supplies last; market purchases cost extra.",
+      "sourceUrl": "https://www.danielsspectrum.ca/regent-park-winter-fest"
+    },
+    {
+      "title": "Free Roller Skating and Rentals at Union Station",
+      "slug": "union-winter-roller-express-2026",
+      "type": "freebie",
+      "startDate": "2026-12-03T00:00:00-05:00",
+      "endDate": "2027-01-31T23:59:00-05:00",
+      "description": "Roll into winter at Union Station, 65 Front Street West, with complimentary indoor skating, equipment rentals and lessons. Reserve a two-hour session online.",
+      "summary": "Roll into winter at Union Station, 65 Front Street West, with complimentary indoor skating, equipment rentals and lessons. Reserve a two-hour session online.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Hours vary by day. Closed December 24–26. Saturday evenings are 19+. Rentals require physical government photo ID and socks. Walk-ins subject to capacity.",
+      "sourceUrl": "https://torontounion.ca/tdunionwinter/",
+      "bookingType": "rsvp"
+    },
+    {
+      "title": "Free Hot Chocolate and Live Music at STACKT",
+      "slug": "stackt-community-days-dec-9-2026",
+      "type": "freebie",
+      "startDate": "2026-12-09T18:00:00-05:00",
+      "endDate": "2026-12-09T22:00:00-05:00",
+      "description": "Warm up at the Fireside Courtyard at STACKT Market, 28 Bathurst Street, with complimentary hot chocolate and live music during Amex Community Celebration Days.",
+      "summary": "Warm up at the Fireside Courtyard at STACKT Market, 28 Bathurst Street, with complimentary hot chocolate and live music during Amex Community Celebration Days.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "While supplies last. Check the organizer for current serving hours; calendar and promotional schedules may differ.",
+      "sourceUrl": "https://stacktmarket.com/holiday-hills/"
+    },
+    {
+      "title": "Kreate Holiday Market at STACKT",
+      "slug": "kreate-holiday-market-stackt-dec-12-13-2026",
+      "type": "event",
+      "startDate": "2026-12-12T12:00:00-05:00",
+      "endDate": "2026-12-13T20:00:00-05:00",
+      "description": "Browse handmade gifts and local makers at STACKT Market, 28 Bathurst Street, from noon to 8 PM each day.",
+      "summary": "Browse handmade gifts and local makers at STACKT Market, 28 Bathurst Street, from noon to 8 PM each day.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Free admission; purchases cost extra. Check registration details before visiting.",
+      "sourceUrl": "https://stacktmarket.com/events/"
+    },
+    {
+      "title": "Free Face Painting and Balloon Animals at STACKT",
+      "slug": "stackt-face-painting-balloon-animals-dec-13-2026",
+      "type": "freebie",
+      "startDate": "2026-12-13T13:00:00-05:00",
+      "endDate": "2026-12-13T23:59:00-05:00",
+      "description": "Bring the family to the STACKT Clubhouse, 28 Bathurst Street, for festive face painting and balloon animals starting at 1 PM.",
+      "summary": "Bring the family to the STACKT Clubhouse, 28 Bathurst Street, for festive face painting and balloon animals starting at 1 PM.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "First come, first served. Closing time not confirmed; end date is an expiry placeholder.",
+      "sourceUrl": "https://stacktmarket.com/events/"
+    },
+    {
+      "title": "Live Jazz at STACKT Market",
+      "slug": "stackt-dennis-lee-jazz-dec-12-2026",
+      "type": "event",
+      "startDate": "2026-12-12T14:00:00-05:00",
+      "endDate": "2026-12-12T23:59:00-05:00",
+      "description": "Enjoy a free performance by the Dennis Lee Jazz Quartet in the STACKT Clubhouse, 28 Bathurst Street, starting at 2 PM.",
+      "summary": "Enjoy a free performance by the Dennis Lee Jazz Quartet in the STACKT Clubhouse, 28 Bathurst Street, starting at 2 PM.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Closing time not confirmed; end date is an expiry placeholder.",
+      "sourceUrl": "https://stacktmarket.com/events/"
+    },
+    {
+      "title": "Paws & Claus – Free Santa Selfies and Hot Chocolate",
+      "slug": "paws-and-claus-yonge-lawrence-dec-12-2026",
+      "type": "freebie",
+      "startDate": "2026-12-12T11:00:00-05:00",
+      "endDate": "2026-12-12T14:00:00-05:00",
+      "description": "Bring your family and pets to Yonge Boulevard Parkette, 3446 Yonge Street, for Santa selfies, hot chocolate, reusable shopping bags and holiday music.",
+      "summary": "Bring your family and pets to Yonge Boulevard Parkette, 3446 Yonge Street, for Santa selfies, hot chocolate, reusable shopping bags and holiday music.",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Bring your own camera. Bags while supplies last; outdoor event.",
+      "sourceUrl": "https://eventstoronto.ca/event/paws-claus"
+    }
+  ]
+}

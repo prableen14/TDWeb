@@ -10,6 +10,29 @@ export async function deliveryDb(query:string,method='GET',body?:unknown){
  if(!r.ok)throw new Error('Delivery database request failed: '+r.status)
  return r.json()
 }
+export function dailyLimit(){
+ const n=Number(process.env.NEWSLETTER_DAILY_LIMIT||300)
+ if(!Number.isSafeInteger(n)||n<1)throw new Error('Invalid daily quota')
+ return n
+}
+export async function dailyCapacity(){
+ const start=new Date();start.setUTCHours(0,0,0,0)
+ let used=0
+ for(let offset=0;;offset+=500){
+ const rows=await deliveryDb('?select=id&created_at=gte.'+encodeURIComponent(start.toISOString())+'&order=id.asc&limit=500&offset='+offset)
+ used+=rows.length
+ if(rows.length<500)break
+ }
+ const limit=dailyLimit()
+ return {dailyLimit:limit,dailyUsed:used,dailyRemaining:Math.max(0,limit-used)}
+}
+async function reserve(subscriberId:string,campaignKey:string){
+ const url=process.env.SUPABASE_URL,key=process.env.SUPABASE_SECRET_KEY
+ if(!url||!key)throw new Error('Database not configured')
+ const r=await fetch(url+'/rest/v1/rpc/reserve_newsletter_delivery',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_subscriber:subscriberId,p_campaign:campaignKey,p_limit:dailyLimit()}),cache:'no-store'})
+ if(!r.ok)throw new Error('Reservation failed')
+ return r.json()
+}
 // Deliberately not exposed by any route or scheduler. Production enablement requires review.
 export async function deliverOne(subscriberId:string,campaignKey:string){
  if(process.env.NEWSLETTER_ENABLE_DELIVERY!=='true')throw new Error('Delivery disabled')
@@ -24,7 +47,8 @@ export async function deliverOne(subscriberId:string,campaignKey:string){
  const unsubscribe=await createUnsubscribeLink(subscriberId)
  const html=renderNewsletter(result,origin,unsubscribe,address)
  // Unique constraint prevents concurrent or repeated attempts for the same campaign.
- const [reservation]=await deliveryDb('','POST',{subscriber_id:subscriberId,campaign_key:campaignKey})
+ const [reservation]=await reserve(subscriberId,campaignKey)
+ if(!reservation)return 'not_reserved'
  const update=(status:string,extra:object={})=>deliveryDb('?id=eq.'+reservation.id,'PATCH',{status,updated_at:new Date().toISOString(),...extra})
  if(!(await db(query+'&select=id')).length){await update('skipped');return 'skipped'}
  let response:Response

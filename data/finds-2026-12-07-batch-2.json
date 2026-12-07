@@ -1,0 +1,107 @@
+{
+  "finds": [
+    {
+      "title": "Laline Scent & Sip Pop-Up",
+      "slug": "laline-scent-sip-dec-12-13-2026",
+      "type": "pop-up",
+      "summary": "Explore Laline's holiday collection at CF Toronto Eaton Centre, outside Nike, with holiday drinks, tote bags and Plinko prizes.",
+      "description": "Explore Laline's holiday collection at CF Toronto Eaton Centre, outside Nike, with holiday drinks, tote bags and Plinko prizes.",
+      "startDate": "2026-12-12T10:00:00-05:00",
+      "endDate": "2026-12-13T19:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Saturday 10 AM–10 PM; Sunday 10 AM–7 PM. Gifts while supplies last.",
+      "sourceUrl": "https://laline.ca/pages/events"
+    },
+    {
+      "title": "Free Holiday Drinks at Gingerbread Lane",
+      "slug": "gingerbread-lane-drinks-dec-8-2026",
+      "type": "freebie",
+      "summary": "Enjoy complimentary holiday drinks at 2 St. Clair Avenue West from 11 AM to 1 PM.",
+      "description": "Enjoy complimentary holiday drinks at 2 St. Clair Avenue West from 11 AM to 1 PM.",
+      "startDate": "2026-12-08T11:00:00-05:00",
+      "endDate": "2026-12-08T13:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "While supplies last.",
+      "sourceUrl": "https://yongestclair.ca/"
+    },
+    {
+      "title": "Free Holiday Cookie Decorating",
+      "slug": "gingerbread-lane-cookie-decorating-dec-12-2026",
+      "type": "freebie",
+      "summary": "Decorate festive cookies at 1568 Yonge Street from 11 AM to 1 PM.",
+      "description": "Decorate festive cookies at 1568 Yonge Street from 11 AM to 1 PM.",
+      "startDate": "2026-12-12T11:00:00-05:00",
+      "endDate": "2026-12-12T13:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Advance RSVP required.",
+      "sourceUrl": "https://yongestclair.ca/",
+      "bookingType": "rsvp"
+    },
+    {
+      "title": "Manulife Winter Wellness Experience",
+      "slug": "manulife-winter-wellness-dec-2026",
+      "type": "pop-up",
+      "summary": "Explore an immersive snow globe and interactive wellness installations at The Bentway from noon to 9 PM.",
+      "description": "Explore an immersive snow globe and interactive wellness installations at The Bentway from noon to 9 PM.",
+      "startDate": "2026-12-12T12:00:00-05:00",
+      "endDate": "2026-12-23T21:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Check organizer for daily availability.",
+      "sourceUrl": "https://thebentway.ca/"
+    },
+    {
+      "title": "Gingerbread Lane",
+      "slug": "gingerbread-lane-dec-2026",
+      "type": "event",
+      "summary": "Explore festive gingerbread displays around Yonge and St. Clair.",
+      "description": "Explore festive gingerbread displays around Yonge and St. Clair.",
+      "startDate": "2026-12-07T00:00:00-05:00",
+      "endDate": "2026-12-28T23:59:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Check display locations and hours before visiting.",
+      "sourceUrl": "https://yongestclair.ca/"
+    },
+    {
+      "title": "Candy Cane Carolers at STACKT",
+      "slug": "stackt-candy-cane-carolers-dec-11-2026",
+      "type": "event",
+      "summary": "Enjoy festive live caroling at STACKT Market from 6 PM to 8 PM.",
+      "description": "Enjoy festive live caroling at STACKT Market from 6 PM to 8 PM.",
+      "startDate": "2026-12-11T18:00:00-05:00",
+      "endDate": "2026-12-11T20:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "tags": [
+        "holiday"
+      ],
+      "locations": [],
+      "restrictions": "Check organizer for schedule changes.",
+      "sourceUrl": "https://stacktmarket.com/events/"
+    }
+  ]
+}

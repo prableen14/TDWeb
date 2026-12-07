@@ -1,0 +1,3 @@
+# Review before publishing
+
+Six listings staged from previous research; organizer pages and 2026 schedules must be rechecked before publishing. Venue and brand references are omitted pending live CMS slug verification. Gingerbread Lane dates use date-only placeholders. Multi-day hours are described separately. Pending leads not imported: SHEIN Box Santa, Honest Ed's turkey giveaway, Toronto Hydro, Holiday Fair in the Square, Àdìrẹ on Ice, Downtown Yonge Elf Hunt, MINISO Sweet Wishland, Shangri-La treats. Confirm exact dates, conditions and official source URLs before importing these leads. Check semantic duplicates against existing CMS records.

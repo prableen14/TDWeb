@@ -120,7 +120,7 @@ export default function ForBrandsPage() {
           <div
             className="relative isolate flex min-h-[390px] overflow-hidden rounded-[2rem] bg-[#130c06] shadow-2xl sm:min-h-[470px] lg:min-h-[530px]"
             style={{
-              backgroundImage: "linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.22) 40%, rgba(0,0,0,.90) 100%), url('/brands-hero.jpg'), radial-gradient(circle at 50% 35%, #603000 0%, #1c1107 50%, #080808 85%)",
+              backgroundImage: "linear-gradient(180deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,.22) 40%, rgba(0,0,0,.90) 100%), url('/brand-hero-toronto.png'), radial-gradient(circle at 50% 35%, #603000 0%, #1c1107 50%, #080808 85%)",
               backgroundPosition: 'center',
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',

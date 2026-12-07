@@ -1,5 +1,6 @@
 import {NextResponse} from 'next/server'
 import {db} from '@/lib/newsletter-server'
+import {lookupPostal} from '@/lib/newsletter-location'
 export const runtime='nodejs'
 export async function POST(request:Request) {
  try {
@@ -11,7 +12,8 @@ export async function POST(request:Request) {
  const existing=await db(query+'&select=id,status')
  const success=()=>NextResponse.json({message:"You're on the list! Thank you for subscribing."})
  if(existing[0]?.status==='active') return success()
- const values={email,postal_code:raw.slice(0,3),status:'active',consent_at:new Date().toISOString(),consent_version:'1.0',confirmation_token_hash:null,confirmation_expires_at:null,confirmed_at:null,unsubscribed_at:null,unsubscribe_token_hash:null}
+ const location=await lookupPostal(raw)
+ const values={latitude:location?.lat??null,longitude:location?.lng??null,email,postal_code:raw.slice(0,3),status:'active',consent_at:new Date().toISOString(),consent_version:'1.0',confirmation_token_hash:null,confirmation_expires_at:null,confirmed_at:null,unsubscribed_at:null,unsubscribe_token_hash:null}
  if(existing[0]) await db(query+'&status=neq.active','PATCH',values)
  else {
  try {await db('','POST',values)} catch(error) {

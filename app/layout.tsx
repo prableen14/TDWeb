@@ -1,3 +1,4 @@
+import {newsletterOpen} from '@/lib/newsletter-public'
 import type {Metadata} from 'next'
 import {Manrope} from 'next/font/google'
 import Header from '../components/Header'
@@ -32,7 +33,8 @@ export const metadata: Metadata = {
   robots: {index: Boolean(siteUrl), follow: Boolean(siteUrl)},
 }
 
-export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
+export default function RootLayout({children}
+        {newsletterOpen()&&<footer className="border-t px-6 py-8 text-center text-sm"><a href="/newsletter" className="font-semibold">Weekly newsletter</a> · <a href="/newsletter/privacy">Newsletter privacy</a></footer>: Readonly<{children: React.ReactNode}>) {
   return (
     <html lang="en">
       <body className={manrope.variable}>

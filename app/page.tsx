@@ -1,4 +1,5 @@
 
+import {newsletterOpen} from '@/lib/newsletter-public'
 import Link from 'next/link'
 import FindCard from '@/components/FindCard'
 import {sanityClient} from '@/sanity/lib/sanity'
@@ -261,6 +262,7 @@ export default async function Home() {
 
       </section>
 
+      {newsletterOpen()&&<section className="mx-auto max-w-7xl px-6 pb-20"><div className="rounded-3xl bg-[#fff1cc] p-8 text-center"><h2 className="text-3xl font-bold">The best finds near you, every week.</h2><p className="mt-3">Local freebies, deals and events delivered to your inbox.</p><Link href="/newsletter" className="mt-5 inline-block rounded-full bg-black px-7 py-3 font-semibold text-white">Subscribe for free</Link></div></section>}
       {/* INSTAGRAM COMMUNITY */}
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="rounded-3xl border border-black/10 bg-white px-8 py-10 text-center sm:py-12">

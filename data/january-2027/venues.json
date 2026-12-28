@@ -1,0 +1,150 @@
+{
+  "venues": [
+    {
+      "name": "HTO Park",
+      "slug": "hto-park",
+      "address": "339 Queens Quay West",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Harbour Square Park",
+      "slug": "harbour-square-park",
+      "address": "25 Queens Quay West",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Sugar Beach",
+      "slug": "sugar-beach",
+      "address": "11 Dockside Drive",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Sherbourne Common",
+      "slug": "sherbourne-common",
+      "address": "61 Dockside Drive",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Harbourfront Centre",
+      "slug": "harbourfront-centre",
+      "address": "235 Queens Quay West",
+      "city": "Toronto",
+      "province": "Ontario",
+      "postalCode": "M5J 2G8"
+    },
+    {
+      "name": "Mississauga Celebration Square",
+      "slug": "mississauga-celebration-square",
+      "address": "300 City Centre Drive",
+      "city": "Mississauga",
+      "province": "Ontario",
+      "postalCode": "L5B 3C1"
+    },
+    {
+      "name": "Garden Square",
+      "slug": "garden-square",
+      "address": "12 Main Street North",
+      "city": "Brampton",
+      "province": "Ontario"
+    },
+    {
+      "name": "Nathan Phillips Square",
+      "slug": "nathan-phillips-square",
+      "address": "100 Queen Street West",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "CF Toronto Eaton Centre",
+      "slug": "cf-toronto-eaton-centre",
+      "address": "220 Yonge Street",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Yorkdale Shopping Centre",
+      "slug": "yorkdale-shopping-centre",
+      "address": "3401 Dufferin Street",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "CF Sherway Gardens",
+      "slug": "cf-sherway-gardens",
+      "address": "25 The West Mall",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Square One Shopping Centre",
+      "slug": "square-one-shopping-centre",
+      "address": "100 City Centre Drive",
+      "city": "Mississauga",
+      "province": "Ontario"
+    },
+    {
+      "name": "Art Gallery of Ontario",
+      "slug": "art-gallery-of-ontario",
+      "address": "317 Dundas Street West",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Royal Ontario Museum",
+      "slug": "royal-ontario-museum",
+      "address": "100 Queen's Park",
+      "city": "Toronto",
+      "province": "Ontario",
+      "postalCode": "M5S 2C6"
+    },
+    {
+      "name": "Museum of Contemporary Art Toronto",
+      "slug": "museum-of-contemporary-art-toronto",
+      "address": "158 Sterling Road",
+      "city": "Toronto",
+      "province": "Ontario",
+      "postalCode": "M6R 2B7"
+    },
+    {
+      "name": "Ground Control",
+      "slug": "ground-control",
+      "address": "1279 Queen Street West",
+      "city": "Toronto",
+      "province": "Ontario",
+      "postalCode": "M6K 1L6"
+    },
+    {
+      "name": "The Parkdale Hall",
+      "slug": "the-parkdale-hall",
+      "address": "1605 Queen Street West",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "STACKT Market",
+      "slug": "stackt-market",
+      "address": "28 Bathurst Street",
+      "city": "Toronto",
+      "province": "Ontario",
+      "postalCode": "M5V 0C6"
+    },
+    {
+      "name": "The Cultural Hub at Mason Studio",
+      "slug": "mason-studio-cultural-hub",
+      "address": "91 Pelham Avenue",
+      "city": "Toronto",
+      "province": "Ontario"
+    },
+    {
+      "name": "Ripley's Aquarium of Canada",
+      "slug": "ripleys-aquarium-of-canada",
+      "address": "288 Bremner Boulevard",
+      "city": "Toronto",
+      "province": "Ontario"
+    }
+  ]
+}

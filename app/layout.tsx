@@ -1,6 +1,7 @@
 import type {Metadata} from 'next'
 import {Manrope} from 'next/font/google'
 import Header from '../components/Header'
+import Footer from '../components/Footer'
 import {getSiteUrl} from '@/lib/site-url'
 import './globals.css'
 
@@ -38,6 +39,7 @@ export default function RootLayout({children}: Readonly<{children: React.ReactNo
       <body className={manrope.variable}>
         <Header />
         {children}
+        <Footer year={new Date().getFullYear()} />
       </body>
     </html>
   )

@@ -1,7 +1,11 @@
 
 import Link from 'next/link'
 import FindCard from '@/components/FindCard'
+import GuideCard from '@/components/GuideCard'
+import {getGuides, type GuideSummary} from '@/lib/guides'
 import {sanityClient} from '@/sanity/lib/sanity'
+
+export const dynamic = 'force-dynamic'
 
 type Find = {
   _id: string
@@ -64,6 +68,13 @@ export default async function Home() {
     finds = await sanityClient.fetch<Find[]>(findsQuery)
   } catch (error) {
     console.error('Failed to load Finds:', error)
+  }
+
+  let guides: GuideSummary[] = []
+  try {
+    guides = (await getGuides()).slice(0, 3)
+  } catch (error) {
+    console.error('Failed to load Guides:', error)
   }
 
   const today = torontoDay(new Date())
@@ -202,6 +213,22 @@ export default async function Home() {
           <div className="rounded-2xl border border-black/10 bg-white p-10 text-black/60">New Finds coming soon!</div>
         )}
       </section>
+
+      {/* GUIDES */}
+      {guides.length > 0 && (
+        <section className="mx-auto max-w-7xl px-6 pb-20">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Toronto Guides</h2>
+              <p className="mt-3 text-black/60">Local tips, weekend plans and ways to save.</p>
+            </div>
+            <Link href="/guides" className="text-sm font-semibold hover:underline">View all guides →</Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((guide) => <GuideCard key={guide._id} guide={guide} />)}
+          </div>
+        </section>
+      )}
 
       {/* NEAR YOU */}
       <section className="mx-auto max-w-7xl px-6 pb-20">

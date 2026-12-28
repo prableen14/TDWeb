@@ -17,7 +17,7 @@ function loadLeaflet(): Promise<LeafletApi> {
   if (typeof window === 'undefined') return Promise.reject(new Error('Map requires a browser'))
   if (window.L) return Promise.resolve(window.L)
   if (leafletPromise) return leafletPromise
-  leafletPromise = new Promise((resolve,reject)=>{
+  leafletPromise = new Promise<LeafletApi>((resolve,reject)=>{
     if (!document.querySelector('link[data-tf-leaflet]')) {
       const link=document.createElement('link')
       link.rel='stylesheet'

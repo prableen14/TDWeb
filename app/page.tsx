@@ -109,75 +109,77 @@ export default async function Home() {
     <main className="min-h-screen bg-[#faf9f6] text-black">
 
       {/* HERO */}
-      <section className="mx-auto max-w-7xl px-6 pb-12 pt-20 text-center md:pt-28">
-
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-black/60">
-          Discover Toronto
-        </p>
-
-        <h1 className="mx-auto max-w-4xl text-5xl font-bold tracking-tight md:text-7xl">
-          Find something worth doing.
+      <section aria-labelledby="home-heading" className="mx-auto max-w-7xl px-4 pb-7 pt-10 text-center sm:px-6 sm:pt-12 lg:pt-16">
+        <h1 id="home-heading" className="mx-auto max-w-4xl text-[2.75rem] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+          <span className="block">Explore Toronto.</span>
+          <span className="block">Spend less.</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-black/60">
-          Discover the latest deals, freebies, events, pop-ups and food
-          around Toronto & the GTA.
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-black/65 sm:mt-5 sm:text-lg">
+          Discover the latest freebies, deals, pop-ups and experiences across Toronto &amp; the GTA.
         </p>
 
-        {/* Search form */}
         <form
           action="/search"
           method="GET"
-          className="mx-auto mt-10 flex max-w-xl items-center rounded-full border border-black/10 bg-white p-2 shadow-sm"
+          role="search"
+          aria-label="Search Toronto Finds"
+          className="mx-auto mt-6 flex max-w-xl items-center gap-2 rounded-full border border-black/10 bg-white p-1.5 shadow-sm sm:mt-7"
         >
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="ml-3 h-5 w-5 shrink-0 text-black/50">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
           <input
             type="search"
             name="q"
-            placeholder="Search deals, events, places..."
-            className="min-w-0 flex-1 bg-transparent px-5 py-3 outline-none"
+            aria-label="Search brands, deals, events or places"
+            placeholder="Search brands, events, places..."
+            className="min-w-0 flex-1 rounded-md bg-transparent py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[#ffc400] sm:text-base"
           />
-
           <button
             type="submit"
-            className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:bg-black/80"
+            className="shrink-0 cursor-pointer rounded-full bg-[#ffc400] px-5 py-3 text-sm font-bold! text-black transition hover:bg-[#ffb800] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:px-7"
           >
             Search
           </button>
         </form>
 
-        <Link
-          href="/near-me"
-          className="mt-5 inline-block text-sm font-semibold hover:underline"
-        >
-          📍 Find things near me
-        </Link>
-
+        <div className="mx-auto mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <Link href="/near-me" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-black">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+              <path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            Explore Near Me
+          </Link>
+          <Link href="/this-weekend" className="inline-flex min-h-11 items-center justify-center rounded-full border border-black/20 bg-white px-5 py-2.5 text-sm font-semibold transition hover:border-black hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-black">
+            What&apos;s On This Weekend
+          </Link>
+        </div>
       </section>
 
       {/* CATEGORIES */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
-
-        <div className="flex flex-wrap justify-center gap-3">
+      <nav aria-label="Browse categories" className="mx-auto max-w-7xl px-4 pb-9 sm:px-6 sm:pb-12">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
           {categories.map((category) => (
             <Link
               key={category.href}
               href={category.href}
-              className="rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-semibold transition hover:border-black hover:shadow-sm"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 py-2 text-sm font-semibold transition hover:border-black hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-black sm:px-4"
             >
-              {category.emoji} {category.name}
+              <span aria-hidden="true">{category.emoji}</span> {category.name}
             </Link>
           ))}
         </div>
-
-      </section>
+      </nav>
 
       {/* HAPPENING THIS WEEK */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-7">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-black/50">Don&apos;t miss out</p>
-            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Happening This Week</h2>
-            <p className="mt-3 text-black/60">Upcoming freebies, pop-ups and events across Toronto &amp; the GTA.</p>
+            <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Happening This Week</h2>
+            <p className="mt-2 text-sm text-black/60">Upcoming freebies, pop-ups and events across Toronto &amp; the GTA.</p>
           </div>
           <Link href="/this-weekend" className="text-sm font-semibold hover:underline">Explore this weekend →</Link>
         </div>

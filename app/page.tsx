@@ -109,7 +109,7 @@ export default async function Home() {
     <main className="min-h-screen bg-[#faf9f6] text-black">
 
       {/* HERO */}
-      <section aria-labelledby="home-heading" className="mx-auto max-w-7xl px-4 pb-7 pt-10 text-center sm:px-6 sm:pt-12 lg:pt-16">
+      <section aria-labelledby="home-heading" className="mx-auto max-w-7xl px-4 pb-5 pt-7 text-center sm:px-6 sm:pt-8 lg:pt-10">
         <h1 id="home-heading" className="mx-auto max-w-4xl text-[2.75rem] font-extrabold leading-[1.05] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
           <span className="block">Explore Toronto.</span>
           <span className="block">Spend less.</span>
@@ -157,6 +157,9 @@ export default async function Home() {
             What&apos;s On This Weekend
           </Link>
         </div>
+        <p className="mt-3 text-sm text-black/60">
+          Join our community of <a href="https://www.instagram.com/torontodiscounts/" target="_blank" rel="noopener noreferrer" className="font-semibold text-black underline underline-offset-4 decoration-black/30 hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-black">27,000+ followers on Instagram</a>.
+        </p>
       </section>
 
       {/* CATEGORIES */}

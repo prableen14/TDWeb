@@ -47,7 +47,7 @@ export default function Footer({year, newsletterEnabled = false}: {year: number;
         <div className="grid gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)] lg:gap-x-14">
           <div>
             <Link href="/" aria-label="Toronto Finds home" className={`inline-flex items-center gap-3 rounded-md ${focus}`}>
-              <Image src="/logo_TDiscounts.png" alt="" width={52} height={52} className="h-12 w-12 shrink-0 rounded-xl bg-white object-contain p-1" />
+              <Image src="/logo_TDiscounts.png" alt="" width={52} height={52} className="h-12 w-12 shrink-0 object-contain" />
               <span>
                 <span className="block text-xl font-extrabold leading-tight tracking-tight">Toronto Finds<span className="text-[#ffc400]">.</span></span>
                 <span className="mt-1 block text-xs text-white/65">by Toronto Discounts</span>
@@ -95,9 +95,8 @@ export default function Footer({year, newsletterEnabled = false}: {year: number;
             ))}
           </nav>
         </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/15 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+        <div className="mt-10 border-t border-white/15 py-6 text-xs text-white/60 lg:mt-14">
           <p>© {year} Toronto Discounts. All rights reserved.</p>
-          <p>Offer availability may change. Check listings before visiting.</p>
         </div>
       </div>
     </footer>

@@ -18,7 +18,7 @@ const whatsOn = [
 
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black'
 const navLink = `flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold whitespace-nowrap hover:bg-black/5 xl:px-0 xl:hover:bg-transparent xl:hover:underline xl:underline-offset-4 ${focus}`
-const nearMe = `shrink-0 whitespace-nowrap rounded-full bg-black px-3 py-2.5 text-sm font-semibold text-white hover:bg-black/80 sm:px-5 ${focus}`
+const nearMe = `shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-3 py-2.5 text-sm font-semibold text-white hover:bg-black/80 sm:px-5 ${focus}`
 
 type Menu = 'freebies' | 'whats-on'
 
@@ -138,8 +138,12 @@ export default function Header() {
           <span className="text-xs font-extrabold leading-tight tracking-tight sm:text-lg">TORONTO DISCOUNTS</span>
         </Link>
 
-        <Link href="/near-me" onNavigate={closeMenus} className={`${nearMe} xl:hidden`}>
-          📍 Near Me
+        <Link href="/near-me" onNavigate={closeMenus} className={`${nearMe} inline-flex xl:hidden`}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+            <path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          Near Me
         </Link>
         <button
           ref={mobileTrigger}
@@ -169,7 +173,11 @@ export default function Header() {
         </nav>
 
         <Link href="/near-me" onNavigate={closeMenus} className={`${nearMe} hidden xl:inline-flex`}>
-          📍 Near Me
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0">
+            <path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          Near Me
         </Link>
       </div>
     </header>

@@ -1,0 +1,486 @@
+{
+  "finds": [
+    {
+      "title": "Free Toronto New Year's Eve Waterfront Fireworks",
+      "slug": "toronto-nye-waterfront-fireworks-2026",
+      "type": "event",
+      "tags": [
+        "free",
+        "holiday",
+        "family-friendly"
+      ],
+      "locations": [
+        "hto-park",
+        "harbour-square-park",
+        "sugar-beach",
+        "sherbourne-common",
+        "harbourfront-centre"
+      ],
+      "summary": "Ring in 2027 with a free 10-minute fireworks show over Toronto's waterfront and live entertainment.",
+      "startDate": "2026-12-31T22:00:00-05:00",
+      "endDate": "2027-01-01T00:10:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Head to Toronto's waterfront on December 31 for music, roaming performers and a midnight fireworks show over the inner harbour. The free celebration starts at 10 PM; Harbourfront Centre also has a DJ skate from 8 PM.",
+      "howToClaim": "Choose a designated waterfront viewing spot and arrive before midnight. No ticket is needed.",
+      "restrictions": "No fireworks at Nathan Phillips Square or City Hall. Food purchases are separate. Check road closures and transit schedules.",
+      "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/new-years-eve/"
+    },
+    {
+      "title": "Free Mississauga New Year's Eve Fireworks & Concert",
+      "slug": "mississauga-nye-celebration-square-2026",
+      "type": "event",
+      "tags": [
+        "free",
+        "holiday",
+        "family-friendly"
+      ],
+      "locations": [
+        "mississauga-celebration-square"
+      ],
+      "summary": "Celebrate 2027 with a free outdoor concert, skating, a kids' dance party and midnight fireworks.",
+      "startDate": "2026-12-31T20:00:00-05:00",
+      "endDate": "2027-01-01T01:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Visit Celebration Square for a family dance party, a 10 PM confetti countdown, DJ skating and live performances by GÄELLE and Sofia Camara. The evening culminates in fireworks at midnight.",
+      "howToClaim": "Drop in at Celebration Square from 8 PM on December 31.",
+      "restrictions": "Skating is weather-dependent; the rink closes at 11 PM. Food and rentals may cost extra. Fireworks begin at midnight; exact event finish time is not announced.",
+      "sourceUrl": "https://www.mississauga.ca/city-of-mississauga-news/news/music-fireworks-and-fun-await-at-mississaugas-new-years-eve-celebration/"
+    },
+    {
+      "title": "Free Brampton New Year's Eve Concert & Fireworks",
+      "slug": "brampton-nye-josh-ross-fireworks-2026",
+      "type": "event",
+      "tags": [
+        "free",
+        "holiday",
+        "family-friendly"
+      ],
+      "locations": [
+        "garden-square"
+      ],
+      "summary": "Catch a free Josh Ross concert, local performers and a midnight fireworks finale in downtown Brampton.",
+      "startDate": "2026-12-31T19:30:00-05:00",
+      "endDate": "2027-01-01T01:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Garden Square hosts a New Year's Eve celebration with country artist Josh Ross, Elyse Saunders, Blue Ridge Band and DJ Johnny Rivex. Enjoy food trucks and a midnight fireworks show.",
+      "howToClaim": "Visit Garden Square from 7:30 PM on December 31.",
+      "restrictions": "Food purchases are separate. Outdoor skating at nearby Gage Park is weather-dependent. Fireworks start at midnight; exact event finish time is not announced.",
+      "sourceUrl": "https://www1.brampton.ca/EN/City-Hall/News/Pages/News-Release.aspx/1761"
+    },
+    {
+      "title": "Free New Year's Day Skate Party & Hot Chocolate",
+      "slug": "toronto-mayor-new-years-skate-party-2027",
+      "type": "event",
+      "tags": [
+        "free",
+        "holiday",
+        "family-friendly",
+        "food-drinks"
+      ],
+      "locations": [
+        "nathan-phillips-square"
+      ],
+      "summary": "Enjoy free skate rentals, hot chocolate, music and winter activities at Nathan Phillips Square on January 1.",
+      "startDate": "2027-01-01T13:00:00-05:00",
+      "endDate": "2027-01-01T17:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Start 2027 with an afternoon on the ice at Nathan Phillips Square. The celebration offers free skate rentals and hot chocolate, a live DJ and family-friendly activities through the City's Play Mobile.",
+      "howToClaim": "Visit the square on January 1 between 1 PM and 5 PM.",
+      "restrictions": "Outdoor activities depend on conditions. Rentals and refreshments are subject to availability.",
+      "sourceUrl": "https://www.toronto.ca/news/city-of-toronto-highlights-holiday-activities-and-service-updates/"
+    },
+    {
+      "title": "Free DJ Skate Nights & Saturday Skate Rentals",
+      "slug": "harbourfront-dj-skate-nights-winter-2026-2027",
+      "type": "event",
+      "tags": [
+        "free",
+        "date-night",
+        "family-friendly"
+      ],
+      "locations": [
+        "harbourfront-centre"
+      ],
+      "summary": "Skate to live DJ sets on Toronto's waterfront with free Saturday skate rentals through February 13.",
+      "startDate": "2026-12-19T20:00:00-05:00",
+      "endDate": "2027-02-13T22:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Spend Saturday evenings skating to a rotating lineup of DJs at Harbourfront Centre. January sets include Classics on Ice, Stereo Ferment and Latin Beats, with more dates through February 13. Admission and Saturday skate rentals are free. Saturday DJ sets run 8–10 PM; check the lineup before visiting.",
+      "howToClaim": "Visit Harbourfront Centre on a scheduled Saturday evening.",
+      "restrictions": "Not a daily event. Weather and ice conditions may affect skating. Check availability for rentals.",
+      "sourceUrl": "https://harbourfrontcentre.com/series/dj-skate-nights/"
+    },
+    {
+      "title": "Free TTC Rides on New Year's Eve",
+      "slug": "ttc-free-new-years-eve-rides-2026",
+      "type": "freebie",
+      "tags": [
+        "free",
+        "holiday",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "Ride the TTC for free from 7 PM on December 31 until 8 AM on January 1.",
+      "startDate": "2026-12-31T19:00:00-05:00",
+      "endDate": "2027-01-01T08:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Travel across Toronto without paying a TTC fare during the New Year's Eve free-service period. Use the subway, streetcar or bus to get to celebrations and back home.",
+      "howToClaim": "Travel during the free-service hours and check the TTC's current schedules.",
+      "restrictions": "Temporary service adjustments may affect waterfront routes; normal fares resume after the promotional period.",
+      "sourceUrl": "https://www.ttc.ca/riding-the-ttc/Updates/Take-the-TTC-to-holiday-events-across-the-city"
+    },
+    {
+      "title": "Free GO Transit & UP Express Rides on New Year's Eve",
+      "slug": "go-up-express-free-new-years-eve-rides-2026",
+      "type": "freebie",
+      "tags": [
+        "free",
+        "holiday",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "GO Transit is free from 7 PM until 8 AM; UP Express is free from 7 PM until its last overnight trains.",
+      "startDate": "2026-12-31T19:00:00-05:00",
+      "endDate": "2027-01-01T08:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Get around the GTA for free on New Year's Eve with GO trains and buses from 7 PM on December 31 until 8 AM on January 1. UP Express is also free from 7 PM until the end of its overnight service, with its last Union Station departure at 3:45 AM.",
+      "howToClaim": "Check GO Transit and UP Express schedules before traveling. PRESTO riders should tap as usual.",
+      "restrictions": "GO and UP Express have different end times. UP Express service details: https://www.upexpress.com/en/about-up/ring-in-2027-with-free-rides-on-new-years-eve",
+      "sourceUrl": "https://www.gotransit.com/en/partners-and-promotions/promo-free-go-and-up-express-service-on-new-years-eve"
+    },
+    {
+      "title": "Free LEGO Mini Ferrari F80 Build & Take",
+      "slug": "lego-mini-ferrari-f80-make-and-take-2027",
+      "type": "freebie",
+      "tags": [
+        "free",
+        "limited-time",
+        "shopping"
+      ],
+      "locations": [
+        "cf-toronto-eaton-centre",
+        "yorkdale-shopping-centre",
+        "cf-sherway-gardens",
+        "square-one-shopping-centre"
+      ],
+      "summary": "Build a mini LEGO Ferrari F80 and take it home for free at participating stores on January 24.",
+      "startDate": "2027-01-24T12:00:00-05:00",
+      "endDate": "2027-01-24T14:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "LEGO Insiders aged 18 and older can build and keep a mini Ferrari F80 at participating LEGO Stores on January 24 from noon to 2 PM. Eaton Centre, Yorkdale, Sherway Gardens and Square One list the event on their store pages.",
+      "howToClaim": "Join LEGO Insiders for free and visit a participating store during the event.",
+      "restrictions": "Adults 18+ and LEGO Insiders only. One build per guest, first come first served while quantities last.",
+      "sourceUrl": "https://www.lego.com/en-ca/stores/events/lbr-27-make-and-take-f80"
+    },
+    {
+      "title": "Free First Wednesday Night at the AGO",
+      "slug": "ago-first-wednesday-free-january-2027",
+      "type": "freebie",
+      "tags": [
+        "free",
+        "art-culture",
+        "date-night"
+      ],
+      "locations": [
+        "art-gallery-of-ontario"
+      ],
+      "summary": "Explore the Art Gallery of Ontario for free on January 6 from 6 to 9 PM.",
+      "startDate": "2027-01-06T18:00:00-05:00",
+      "endDate": "2027-01-06T21:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "tickets",
+      "featured": true,
+      "description": "Enjoy an evening exploring the AGO's galleries without paying general admission on January 6. Free tickets are released at 10 AM on Monday, January 4.",
+      "howToClaim": "Reserve your free general admission ticket through the AGO website in advance.",
+      "restrictions": "Tickets are subject to availability.",
+      "sourceUrl": "https://ago.ca/visit/free-wednesday-nights"
+    },
+    {
+      "title": "Free Third Tuesday Night at the ROM",
+      "slug": "rom-third-tuesday-free-january-2027",
+      "type": "freebie",
+      "tags": [
+        "free",
+        "art-culture",
+        "family-friendly"
+      ],
+      "locations": [
+        "royal-ontario-museum"
+      ],
+      "summary": "Explore most galleries at the Royal Ontario Museum for free on January 19 from 4 to 8:30 PM.",
+      "startDate": "2027-01-19T16:00:00-05:00",
+      "endDate": "2027-01-19T20:30:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "tickets",
+      "featured": true,
+      "description": "Visit the ROM after hours and explore galleries dedicated to art, culture and the natural world. This monthly free admission evening is open to everyone.",
+      "howToClaim": "Reserve a free Third Tuesday Nights Free ticket online; advance booking is required.",
+      "restrictions": "No walk-in entry. Special exhibitions require an additional charge.",
+      "sourceUrl": "https://www.rom.on.ca/whats-on/special-programs/third-tuesday-nights-free"
+    },
+    {
+      "title": "Free MOCA Admission & Art Workshop",
+      "slug": "moca-td-community-sunday-january-2027",
+      "type": "event",
+      "tags": [
+        "free",
+        "art-culture",
+        "family-friendly"
+      ],
+      "locations": [
+        "museum-of-contemporary-art-toronto"
+      ],
+      "summary": "Enjoy free museum admission and a hands-on collage workshop at MOCA on January 10.",
+      "startDate": "2027-01-10T11:00:00-05:00",
+      "endDate": "2027-01-10T17:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Explore contemporary art at MOCA for free during TD Community Sunday. A drop-in workshop from 11 AM to 3 PM lets visitors create nature-inspired collage art with provided materials.",
+      "howToClaim": "Book a free ticket online or obtain one at the door. The museum is open 11 AM–5 PM.",
+      "restrictions": "Advance booking is recommended; workshop materials are provided.",
+      "sourceUrl": "https://moca.ca/events/td-community-sunday/january-10/"
+    },
+    {
+      "title": "Winter Bookish Market",
+      "slug": "winter-bookish-market-january-2027",
+      "type": "pop-up",
+      "tags": [
+        "free",
+        "pop-up",
+        "market",
+        "shopping",
+        "art-culture"
+      ],
+      "locations": [
+        "ground-control"
+      ],
+      "summary": "Browse books, zines and creative gifts from local independent authors, artists and makers at a free indoor market.",
+      "startDate": "2027-01-16T11:00:00-05:00",
+      "endDate": "2027-01-16T17:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Find your next winter read at Ground Control. The market brings together independent authors, illustrators and artisans selling books, stationery and book-inspired creations with an alternative arts twist.",
+      "howToClaim": "Drop in on January 16 from 11 AM to 5 PM.",
+      "restrictions": "Entry is free; purchases are optional.",
+      "sourceUrl": "https://www.torontodarkartsmarket.com/category/book-ish-market/"
+    },
+    {
+      "title": "New Year Makers Market at Parkdale Hall",
+      "slug": "parkdale-new-year-makers-market-2027",
+      "type": "pop-up",
+      "tags": [
+        "free",
+        "pop-up",
+        "market",
+        "shopping",
+        "family-friendly"
+      ],
+      "locations": [
+        "the-parkdale-hall"
+      ],
+      "summary": "Shop local makers, vintage sellers, artisans and food vendors at the first Toronto Sunday Market of 2027.",
+      "startDate": "2027-01-17T11:00:00-05:00",
+      "endDate": "2027-01-17T16:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Explore a curated mix of local products, vintage finds and handmade goods at Parkdale Hall's New Year Makers Market. Admission is free, and families and pets are welcome.",
+      "howToClaim": "Reserve a free RSVP through Toronto Sunday Market's event page or visit during market hours.",
+      "restrictions": "Shopping and food costs are separate. Paid parking is available.",
+      "sourceUrl": "https://www.eventbrite.ca/e/season-opener-new-year-makers-market-tickets-2004034526215"
+    },
+    {
+      "title": "Free Design Collection at STACKT Market",
+      "slug": "stackt-design-collection-2027",
+      "type": "pop-up",
+      "tags": [
+        "free",
+        "pop-up",
+        "festival",
+        "art-culture"
+      ],
+      "locations": [
+        "stackt-market"
+      ],
+      "summary": "Discover free designer installations, working studios and creative showcases during DesignTO at STACKT Market.",
+      "startDate": "2027-01-22T12:00:00-05:00",
+      "endDate": "2027-01-31T22:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Explore a collection of experimental art and design installations at STACKT from January 22 to 31. Meet local designers, see works in progress, and look out for hands-on workshops and special programming.",
+      "howToClaim": "Visit STACKT Market during the festival and check the individual exhibition schedule.",
+      "restrictions": "Free admission; some workshops have limited space. Individual installations have different hours, and some are closed Mondays. Main event page lists noon–10 PM; check daily hours.",
+      "sourceUrl": "https://stacktmarket.com/event/design-collection-stackt-2027/"
+    },
+    {
+      "title": "Free HoloHub Design Installation",
+      "slug": "designto-holohub-mason-studio-2027",
+      "type": "pop-up",
+      "tags": [
+        "free",
+        "pop-up",
+        "art-culture"
+      ],
+      "locations": [
+        "mason-studio-cultural-hub"
+      ],
+      "summary": "Explore a temporary interactive design installation inspired by spaces for gathering, eating, learning and play.",
+      "startDate": "2027-01-22T11:00:00-05:00",
+      "endDate": "2027-01-30T16:00:00-05:00",
+      "isFree": true,
+      "admissionType": "free",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Visit Mason Studio's Cultural Hub during DesignTO to discover The HoloHub, a creative installation exploring what hospitality and shared spaces can look like.",
+      "howToClaim": "Drop in between 11 AM and 4 PM on scheduled days from January 22–30.",
+      "restrictions": "Closed Sunday, January 24. Free admission.",
+      "sourceUrl": "https://designto.org/event/the-holo-hub/"
+    },
+    {
+      "title": "IKEA Winter Sale – Up to 50% Off",
+      "slug": "ikea-canada-winter-sale-2026-2027",
+      "type": "deal",
+      "tags": [
+        "shopping",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "Save up to 50% on select IKEA products during the winter sale, through January 6.",
+      "startDate": "2026-12-03T00:00:00-05:00",
+      "endDate": "2027-01-06T23:59:00-05:00",
+      "isFree": false,
+      "admissionType": "paid",
+      "bookingType": "walk-in",
+      "featured": true,
+      "description": "Refresh your home with IKEA's winter sale on selected products. A separate in-store warehouse offer also runs December 26–January 6 with savings of up to 50% on selected self-serve furniture. IKEA Family members can save 15% on desks during that period.",
+      "howToClaim": "Shop IKEA Canada's winter sale online or visit a participating store.",
+      "restrictions": "Products and stock vary. The warehouse offer excludes IKEA Toronto Downtown and IKEA London White Oaks. Desk offer requires IKEA Family membership.",
+      "sourceUrl": "https://www.ikea.com/ca/en/campaigns/boxing-day-pubf1b89055/",
+      "price": "Up to 50% off"
+    },
+    {
+      "title": "Roots Boxing Week – Extra 20% Off Sale Styles",
+      "slug": "roots-boxing-week-extra-20-2026",
+      "type": "deal",
+      "tags": [
+        "shopping",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "Take an extra 20% off selected Roots sale styles online and in stores through January 7 at 9 AM ET.",
+      "startDate": "2026-12-22T00:00:00-05:00",
+      "endDate": "2027-01-07T09:00:00-05:00",
+      "isFree": false,
+      "admissionType": "paid",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Shop selected marked-down Roots styles for an additional 20% off during Boxing Week. The discount is reflected at checkout on eligible items.",
+      "howToClaim": "Shop eligible styles at roots.com or in a participating Roots store.",
+      "restrictions": "Eligible styles only; cannot combine with other offers. Styles purchased with the additional markdown discount are final sale.",
+      "sourceUrl": "https://help.roots.com/en_us/contests-and-promotions-ry0tzOO2c",
+      "price": "Extra 20% off"
+    },
+    {
+      "title": "Indigo – 30% Off Hardcovers In Stores",
+      "slug": "indigo-hardcover-boxing-week-sale-2026",
+      "type": "deal",
+      "tags": [
+        "shopping",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "Save 30% on eligible hardcover books in Canadian Indigo stores through January 1.",
+      "startDate": "2026-12-25T00:00:00-05:00",
+      "endDate": "2027-01-01T23:59:00-05:00",
+      "isFree": false,
+      "admissionType": "paid",
+      "bookingType": "walk-in",
+      "featured": false,
+      "description": "Pick up a new read or stock your bookshelf during Indigo's in-store hardcover promotion. Eligible hardcovers are 30% off, with additional sale items available as part of the retailer's wider sale.",
+      "howToClaim": "Visit a Canadian Indigo store by January 1.",
+      "restrictions": "In-store offer; excludes Bargain Books. While quantities last. Cannot combine with other offers or apply to previous purchases.",
+      "sourceUrl": "https://www.indigo.ca/collections/our-big-sale-hardcovers",
+      "price": "30% off"
+    },
+    {
+      "title": "Ripley's Aquarium – 50% Off for ROM Members",
+      "slug": "ripleys-rom-members-flex-ticket-deal-january-2027",
+      "type": "deal",
+      "tags": [
+        "limited-time",
+        "family-friendly"
+      ],
+      "locations": [
+        "ripleys-aquarium-of-canada"
+      ],
+      "summary": "ROM members can get half-price Ripley's Aquarium Flex Tickets for visits January 23–31.",
+      "startDate": "2027-01-23T09:00:00-05:00",
+      "endDate": "2027-01-31T21:00:00-05:00",
+      "isFree": false,
+      "admissionType": "paid",
+      "bookingType": "tickets",
+      "featured": false,
+      "description": "Explore Ripley's Aquarium of Canada for half price if you hold a ROM membership. The discount applies to online Flex Tickets for visits from January 23 through January 31.",
+      "howToClaim": "Log in to your ROM member dashboard for the promo code. Purchase eligible Flex Tickets online from January 23.",
+      "restrictions": "ROM membership required. Online Flex Tickets only; no combining with other discounts or special events.",
+      "sourceUrl": "https://www.rom.on.ca/whats-on/events/member-events-exchange-weekends-ripleys-aquarium-canada",
+      "price": "50% off"
+    },
+    {
+      "title": "Winterlicious 2027 – Three-Course Meals from $20",
+      "slug": "winterlicious-toronto-2027",
+      "type": "food",
+      "tags": [
+        "food-drinks",
+        "date-night",
+        "limited-time"
+      ],
+      "locations": [],
+      "summary": "Enjoy three-course lunch menus from $20 and dinners from $25 at more than 260 Toronto restaurants.",
+      "startDate": "2027-01-29T00:00:00-05:00",
+      "endDate": "2027-02-11T23:59:00-05:00",
+      "isFree": false,
+      "admissionType": "paid",
+      "bookingType": "rsvp",
+      "featured": true,
+      "description": "Winterlicious returns January 29–February 11 with three-course fixed-price menus at restaurants across Toronto. Lunch tiers range from $20 to $55 and dinner tiers from $25 to $75, with cuisines and price points to suit different tastes.",
+      "howToClaim": "Browse the City's participating restaurants and contact your chosen restaurant to reserve beginning January 14.",
+      "restrictions": "Prices are per person for food only; drinks, tax and gratuity are extra. Menus and availability vary by restaurant.",
+      "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/winterlicious/",
+      "price": "Lunch from $20; dinner from $25"
+    }
+  ]
+}

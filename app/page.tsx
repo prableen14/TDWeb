@@ -174,7 +174,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-6 pb-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-black/50">Don't miss out</p>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-black/50">Don&apos;t miss out</p>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Happening This Week</h2>
             <p className="mt-3 text-black/60">Upcoming freebies, pop-ups and events across Toronto &amp; the GTA.</p>
           </div>
@@ -313,15 +313,6 @@ export default async function Home() {
 
       </section>
 
-      {/* INSTAGRAM COMMUNITY */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="rounded-3xl border border-black/10 bg-white px-8 py-10 text-center sm:py-12">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-black/50">Stay in the loop</p>
-          <h2 className="text-3xl font-bold tracking-tight">Join our Toronto community</h2>
-          <p className="mx-auto mt-3 max-w-xl text-black/60">Follow @torontodiscounts for local freebies, deals, new openings and pop-ups around the GTA.</p>
-          <a href="https://www.instagram.com/torontodiscounts/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-black px-7 py-3 font-semibold text-white transition hover:bg-black/80">Follow on Instagram ↗</a>
-        </div>
-      </section>
     </main>
   )
 }

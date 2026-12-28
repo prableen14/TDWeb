@@ -6,12 +6,14 @@ import {sanityClient} from '@/sanity/lib/sanity'
 
 const categories = {
   freebies: {type: 'freebie', title: 'Freebies in Toronto', description: 'Discover free samples, giveaways, and experiences around Toronto & the GTA.'},
-  deals: {type: 'deal', title: 'Deals & Discounts', description: 'Find great local deals, offers, and discounts.'},
+  deals: {type: 'deal', title: 'Deals & Discounts in Toronto', description: 'Find current local deals, restaurant offers and shopping discounts across Toronto and the GTA.'},
   events: {type: 'event', title: 'Events in Toronto', description: 'Explore upcoming events, pop-ups, and festivals.'},
-  food: {type: 'food', title: 'Food & Drinks', description: 'Discover food offers, openings, and tasty finds.'},
-  'things-to-do': {type: 'things-to-do', title: 'Things To Do', description: 'Find experiences and activities across Toronto & the GTA.'},
+  food: {type: 'food', title: 'Food & Drink Deals in Toronto', description: 'Discover Toronto and GTA food offers, restaurant openings, free samples and dining deals.'},
+  'things-to-do': {type: 'things-to-do', title: 'Things to Do in Toronto', description: 'Find local experiences, activities and places to explore across Toronto and the GTA.'},
   'pop-ups': {type: 'pop-up', title: 'Pop-Ups in Toronto & the GTA', description: 'Explore upcoming brand activations, sampling pop-ups, limited-time experiences and launches in Toronto & the GTA.'},
 } as const
+
+export const dynamic = 'force-dynamic'
 
 const query = `*[_type == "find" && defined(slug.current) && !("birthday-freebie" in coalesce(tags, [])) && (type == $type || ($type == "pop-up" && "pop-up" in tags)) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(startDate desc, _createdAt desc)[0...60] {
   _id, title, "slug": slug.current, type, summary, isFree, price, startDate,

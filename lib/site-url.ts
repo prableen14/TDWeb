@@ -10,3 +10,9 @@ export function getSiteUrl(): string | null {
     return null
   }
 }
+
+// Metadata and sitemaps must not invite indexing of local or preview builds.
+export function isIndexableSite(): boolean {
+  return Boolean(getSiteUrl()) && process.env.NODE_ENV === 'production' &&
+    (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
+}

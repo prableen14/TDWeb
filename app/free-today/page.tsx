@@ -3,6 +3,8 @@ export const metadata:Metadata={title:'Free Today in Toronto & GTA',description:
 import {sanityClient} from '@/sanity/lib/sanity'
 import DateFinds, {type TimedFind} from '@/components/DateFinds'
 
+export const dynamic = 'force-dynamic'
+
 const query = `*[_type == "find" && defined(slug.current) && defined(startDate) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(startDate asc)[0...1000] {
   _id,title,"slug":slug.current,type,summary,isFree,admissionType,price,startDate,endDate,
   "brandLogoUrl": brand->logo.asset->url,

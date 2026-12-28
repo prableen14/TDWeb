@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   alternates: {canonical: '/near-me'},
 }
 
+export const dynamic = 'force-dynamic'
+
 const query = `*[_type == "find" && defined(slug.current) && defined(locations) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))][0...1000] {
   _id, title, "slug": slug.current, type, tags, summary, isFree, price, startDate, endDate,
   "imageUrl": coalesce(image.asset->url, brand->image.asset->url, locations[0]->image.asset->url),

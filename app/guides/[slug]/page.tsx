@@ -21,7 +21,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
   return {
     title, description, alternates: {canonical: path},
     openGraph: {
-      type: 'article', title, description, url: path, siteName: 'Toronto Discounts', locale: 'en_CA',
+      type: 'article', title, description, url: path, siteName: 'Toronto Finds', locale: 'en_CA',
       publishedTime: guide.publishedAt, modifiedTime: guide.updatedAt,
       authors: [guide.authorName || 'Toronto Discounts'], images,
     },

@@ -1,3 +1,5 @@
+import type {Metadata} from 'next'
+import {getSiteUrl} from '@/lib/site-url'
 import {newsletterOpen} from '@/lib/newsletter-public'
 
 import Link from 'next/link'
@@ -9,6 +11,17 @@ import {getGuides, type GuideSummary} from '@/lib/guides'
 import {sanityClient} from '@/sanity/lib/sanity'
 
 export const dynamic = 'force-dynamic'
+
+const homeTitle = 'Toronto Finds | Freebies, Deals & Events in Toronto'
+const homeDescription = 'Discover free samples, birthday freebies, local deals, pop-ups and things to do in Toronto and the GTA. Find what’s happening near you.'
+
+export const metadata: Metadata = {
+  title: {absolute: homeTitle},
+  description: homeDescription,
+  alternates: {canonical: '/'},
+  openGraph: {title: homeTitle, description: homeDescription, url: '/', type: 'website', locale: 'en_CA', siteName: 'Toronto Finds'},
+  twitter: {card: 'summary', title: homeTitle, description: homeDescription},
+}
 
 type Find = {
   _id: string
@@ -105,8 +118,18 @@ export default async function Home() {
   const featuredFinds = finds.filter((find) => find.featured).slice(0, 3)
   const latestFinds = finds.slice(0, 6)
 
+  const origin = getSiteUrl()
+  const siteJsonLd = origin ? {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {'@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: 'Toronto Finds', alternateName: 'Toronto Discounts', publisher: {'@id': origin + '/#organization'}, inLanguage: 'en-CA'},
+      {'@type': 'Organization', '@id': origin + '/#organization', name: 'Toronto Discounts', url: origin + '/', logo: origin + '/logo_TDiscounts.png', sameAs: ['https://www.instagram.com/torontodiscounts/']},
+    ],
+  } : null
+
   return (
     <main className="min-h-screen bg-[#faf9f6] text-black">
+      {siteJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c')}} />}
 
       {/* HERO */}
       <section aria-labelledby="home-heading" className="mx-auto max-w-7xl px-4 pb-5 pt-7 text-center sm:px-6 sm:pt-8 lg:pt-10">

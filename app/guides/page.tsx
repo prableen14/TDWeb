@@ -10,7 +10,7 @@ const description = 'Plan your next Toronto adventure with local guides to free 
 export const metadata: Metadata = {
   title, description,
   alternates: {canonical: '/guides'},
-  openGraph: {title, description, type: 'website', url: '/guides', locale: 'en_CA', siteName: 'Toronto Discounts'},
+  openGraph: {title, description, type: 'website', url: '/guides', locale: 'en_CA', siteName: 'Toronto Finds'},
   twitter: {card: 'summary', title, description},
 }
 

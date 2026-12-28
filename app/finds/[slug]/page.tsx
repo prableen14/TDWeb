@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import type {Metadata} from 'next'
+import {getSiteUrl, isIndexableSite} from '@/lib/site-url'
 import {sanityClient} from '@/sanity/lib/sanity'
 
 type TextSpan = {_key?: string; _type: string; text?: string; marks?: string[]}
 type DescriptionBlock = {_key?: string; _type: string; style?: string; children?: TextSpan[]}
-type Venue = {name?: string; address?: string; neighbourhood?: string; city?: string; province?: string}
+type Venue = {name?: string; address?: string; neighbourhood?: string; city?: string; province?: string; postalCode?: string}
 type Find = {
   title: string
   slug: string
@@ -18,6 +19,7 @@ type Find = {
   bookingType?: string
   startDate?: string
   endDate?: string
+  expired?: boolean
   imageUrl?: string
   imageAlt?: string
   brand?: string
@@ -44,11 +46,12 @@ const findQuery = `*[_type == "find" && slug.current == $slug][0] {
   bookingType,
   startDate,
   endDate,
+  "expired": defined(endDate) && dateTime(endDate) < dateTime(now()),
   "imageUrl": coalesce(image.asset->url, brand->image.asset->url, locations[0]->image.asset->url),
   "imageAlt": select(defined(image.asset) => image.alt, defined(brand->image.asset) => brand->image.alt, defined(locations[0]->image.asset) => locations[0]->image.alt, null),
   "brand": brand->name,
   "brandLogoUrl": brand->logo.asset->url,
-  "locations": locations[]->{name, address, neighbourhood, city, province},
+  "locations": locations[]->{name, address, neighbourhood, city, province, postalCode},
   howToClaim,
   restrictions,
   sourceUrl,
@@ -109,16 +112,23 @@ function Description({blocks}: {blocks: DescriptionBlock[]}) {
 }
 
 async function getFind(slug: string) {
-  return sanityClient.fetch<Find | null>(findQuery, {slug})
+  return sanityClient.fetch<Find | null>(findQuery, {slug}, {perspective: 'published', cache: 'no-store'})
 }
 
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
   const {slug} = await params
   const find = await getFind(slug)
-  if (!find) return {title: 'Find not found | Toronto Finds'}
+  if (!find) return {title: 'Find not found', robots: {index: false, follow: false}}
+  const expired = Boolean(find.expired)
+  const title = find.title
+  const description = find.summary || `Explore ${find.title} in Toronto and the GTA.`
+  const path = `/finds/${encodeURIComponent(find.slug)}`
+  const images = find.imageUrl ? [{url: find.imageUrl, alt: find.imageAlt || find.title}] : undefined
   return {
-    title: `${find.title} | Toronto Finds`,
-    description: find.summary || `Explore ${find.title} in Toronto and the GTA.`,
+    title, description, alternates: {canonical: path},
+    robots: {index: isIndexableSite() && !expired, follow: isIndexableSite()},
+    openGraph: {title, description, url: path, type: 'website', locale: 'en_CA', siteName: 'Toronto Finds', images},
+    twitter: {card: images ? 'summary_large_image' : 'summary', title, description, images},
   }
 }
 
@@ -128,16 +138,28 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
   const find = await getFind(slug)
   if (!find) notFound()
 
-  const expired = Boolean(find.endDate && new Date(find.endDate).getTime() < Date.now())
+  const expired = Boolean(find.expired)
   const isBirthday = find.tags?.includes('birthday-freebie')
   const categoryName = isBirthday ? 'Birthday Freebies' : categoryNames[find.type || ''] || 'Finds'
-  const categoryPath = isBirthday ? '/birthday-freebies' : categoryPaths[find.type || ''] || '/'
+  const categoryPath = isBirthday ? '/birthday-freebies' : categoryPaths[find.type || ''] || '/finds'
   const isFree = find.isFree || find.admissionType === 'free'
   const birthdayPrice = find.birthdayEligibility === 'prior-purchase' ? 'Free after qualifying purchase' : find.birthdayEligibility === 'with-purchase' ? find.price || 'Free with purchase' : null
   const validSource = find.sourceUrl && /^https?:\/\//i.test(find.sourceUrl) ? find.sourceUrl : null
 
+  const origin = getSiteUrl()
+  const breadcrumbs = origin ? {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', origin).href},
+      {'@type': 'ListItem', position: 2, name: categoryName, item: new URL(categoryPath, origin).href},
+      {'@type': 'ListItem', position: 3, name: find.title, item: new URL(`/finds/${encodeURIComponent(find.slug)}`, origin).href},
+    ],
+  } : null
+
   return (
     <main className="min-h-screen bg-[#faf9f6] text-black">
+      {breadcrumbs && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}} />}
       <article className="mx-auto max-w-5xl px-6 pb-24 pt-12 md:pt-20">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-black/60">
           <Link href="/" className="hover:underline">Home</Link>

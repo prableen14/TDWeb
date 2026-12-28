@@ -1,6 +1,16 @@
+import type {Metadata} from 'next'
 import Link from 'next/link'
 import FindCard, {type FindCardData} from '@/components/FindCard'
 import {sanityClient} from '@/sanity/lib/sanity'
+
+export const metadata: Metadata = {
+  title: 'All Toronto Finds: Deals, Freebies & Events',
+  description: 'Browse current freebies, discounts, pop-ups, food offers and events across Toronto and the GTA.',
+  alternates: {canonical: '/finds'},
+  openGraph: {title: 'All Toronto Finds: Deals, Freebies & Events', description: 'Browse current offers and events across Toronto and the GTA.', url: '/finds', type: 'website'},
+}
+
+export const dynamic = 'force-dynamic'
 
 const query = `*[_type == "find" && defined(slug.current) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(_createdAt desc)[0...60] {
   _id, title, "slug": slug.current, type, summary, isFree, price, birthdayEligibility, startDate,

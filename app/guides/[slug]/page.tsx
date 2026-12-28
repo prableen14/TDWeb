@@ -79,6 +79,11 @@ export default async function GuidePage({params}: PageProps) {
     mainEntityOfPage: url, url, inLanguage: 'en-CA',
   }
   const creditUrl = safeHref(guide.imageSource)
+  // Keep provenance in Sanity. Only expose attribution when a license requires
+  // it or when attribution requirements are unclear.
+  const optionalCredit = /\bCC0\b|\bPexels License\b/i.test(guide.imageCredit || '')
+  const showImageAttribution = Boolean(guide.imageUrl && (guide.imageCredit || creditUrl) && !optionalCredit)
+  const isCcBySa4 = /\bCC BY-SA 4\.0\b/i.test(guide.imageCredit || '')
   return (
     <main className="min-h-screen bg-[#faf9f6] text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}} />
@@ -99,9 +104,6 @@ export default async function GuidePage({params}: PageProps) {
             {/* Sanity provides the original article image URL. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={guide.imageUrl} alt={guide.imageAlt || guide.title} className="mx-auto aspect-[16/9] w-full rounded-3xl object-cover" />
-            {(guide.imageCredit || creditUrl) && <figcaption className="mt-2 text-right text-xs text-black/60">
-              {creditUrl ? <a href={creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{guide.imageCredit || 'Photo source'}</a> : guide.imageCredit}
-            </figcaption>}
           </figure>
         )}
         <div className="mx-auto mt-9 max-w-3xl text-[17px] text-black/85">
@@ -128,6 +130,17 @@ export default async function GuidePage({params}: PageProps) {
           <h2 className="mb-6 text-3xl font-bold tracking-tight">More Toronto guides</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{otherGuides.map((item) => <GuideCard key={item._id} guide={item} />)}</div>
         </section>
+      )}
+      {showImageAttribution && (
+        <footer className="mx-auto max-w-7xl px-6 pb-8 text-xs text-black/60">
+          <details>
+            <summary className="w-fit cursor-pointer underline underline-offset-2">Image attribution</summary>
+            <p className="mt-2 leading-relaxed">
+              {creditUrl ? <a href={creditUrl} target="_blank" rel="noopener noreferrer" className="underline">{guide.imageCredit || 'Photo source'}</a> : guide.imageCredit}
+              {isCcBySa4 && <> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline">License</a></>}
+            </p>
+          </details>
+        </footer>
       )}
     </main>
   )

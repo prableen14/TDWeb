@@ -53,6 +53,7 @@ export const findType = defineType({
       options: {
         list: [
           {title: 'Free', value: 'free'},
+          {title: 'Birthday Freebie', value: 'birthday-freebie'},
           {title: 'Pop-up', value: 'pop-up'},
           {title: 'Grand Opening', value: 'grand-opening'},
           {title: 'Giveaway', value: 'giveaway'},
@@ -69,6 +70,34 @@ export const findType = defineType({
           {title: 'Art & Culture', value: 'art-culture'},
         ],
       },
+    }),
+
+    defineField({
+      name: 'birthdayEligibility',
+      title: 'Birthday Reward Eligibility',
+      type: 'string',
+      hidden: ({document}) => !Array.isArray(document?.tags) || !document.tags.includes('birthday-freebie'),
+      options: {list: [
+        {title: 'Free birthday reward (check coupon terms)', value: 'standard'},
+        {title: 'Prior purchase or loyalty spend required', value: 'prior-purchase'},
+        {title: 'Purchase required when claiming', value: 'with-purchase'},
+      ]},
+      validation: rule => rule.custom((value, {document}) =>
+        Array.isArray(document?.tags) && document.tags.includes('birthday-freebie') && !value
+          ? 'Select the birthday reward eligibility.' : true),
+    }),
+    defineField({
+      name: 'birthdayWindow',
+      title: 'Birthday Claim Window',
+      type: 'string',
+      description: 'For example: birthday month, birthday only, or 7 days after birthday.',
+      hidden: ({document}) => !Array.isArray(document?.tags) || !document.tags.includes('birthday-freebie'),
+    }),
+    defineField({
+      name: 'birthdayVerifiedAt',
+      title: 'Birthday Offer Last Verified',
+      type: 'date',
+      hidden: ({document}) => !Array.isArray(document?.tags) || !document.tags.includes('birthday-freebie'),
     }),
 
     defineField({

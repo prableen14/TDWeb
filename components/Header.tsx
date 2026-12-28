@@ -4,6 +4,7 @@ import Image from "next/image";
 const navigation = [
   {href: '/deals', label: 'Deals'},
   {href: '/freebies', label: 'Freebies'},
+  {href: '/birthday-freebies', label: 'Birthday Freebies'},
   {href: '/events', label: 'Events'},
   {href: '/pop-ups', label: 'Pop-Ups'},
   {href: '/food', label: 'Food'},
@@ -24,7 +25,7 @@ export default function Header() {
           <span className="text-sm font-extrabold leading-tight tracking-tight sm:text-lg">TORONTO DISCOUNTS</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 text-sm xl:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-3 text-sm xl:flex">
           {navigation.map((item) => <Link key={item.href} href={item.href} className={item.href === '/for-brands' ? 'font-semibold whitespace-nowrap hover:underline' : 'whitespace-nowrap hover:underline'}>{item.label}</Link>)}
         </nav>
 

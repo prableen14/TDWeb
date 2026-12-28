@@ -6,6 +6,7 @@ export type FindCardData = {
   slug: string
   type?: string
   summary?: string
+  birthdayEligibility?: "standard" | "prior-purchase" | "with-purchase"
   isFree?: boolean
   price?: string
   startDate?: string
@@ -35,7 +36,7 @@ export default function FindCard({find}: {find: FindCardData}) {
       <div className="p-5">
         <div className="mb-3 flex flex-wrap gap-2">
           {find.type && <span className="rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold capitalize">{find.type.replaceAll('-', ' ')}</span>}
-          {find.isFree && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">FREE</span>}
+          {find.birthdayEligibility === "prior-purchase" || find.birthdayEligibility === "with-purchase" ? <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">{find.birthdayEligibility === "prior-purchase" ? "Prior purchase required" : "Purchase required"}</span> : find.isFree && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">FREE</span>}
         </div>
         <h2 className="text-lg font-bold leading-snug group-hover:underline">{find.title}</h2>
         {find.summary && <p className="mt-2 line-clamp-2 text-sm leading-6 text-black/60">{find.summary}</p>}

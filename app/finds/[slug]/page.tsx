@@ -27,6 +27,9 @@ type Find = {
   restrictions?: string
   sourceUrl?: string
   tags?: string[]
+  birthdayEligibility?: "standard" | "prior-purchase" | "with-purchase"
+  birthdayWindow?: string
+  birthdayVerifiedAt?: string
 }
 
 const findQuery = `*[_type == "find" && slug.current == $slug][0] {
@@ -49,7 +52,7 @@ const findQuery = `*[_type == "find" && slug.current == $slug][0] {
   howToClaim,
   restrictions,
   sourceUrl,
-  tags
+  tags, birthdayEligibility, birthdayWindow, birthdayVerifiedAt
 }`
 
 const categoryNames: Record<string, string> = {
@@ -126,9 +129,11 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
   if (!find) notFound()
 
   const expired = Boolean(find.endDate && new Date(find.endDate).getTime() < Date.now())
-  const categoryName = categoryNames[find.type || ''] || 'Finds'
-  const categoryPath = categoryPaths[find.type || ''] || '/'
+  const isBirthday = find.tags?.includes('birthday-freebie')
+  const categoryName = isBirthday ? 'Birthday Freebies' : categoryNames[find.type || ''] || 'Finds'
+  const categoryPath = isBirthday ? '/birthday-freebies' : categoryPaths[find.type || ''] || '/'
   const isFree = find.isFree || find.admissionType === 'free'
+  const birthdayPrice = find.birthdayEligibility === 'prior-purchase' ? 'Free after qualifying purchase' : find.birthdayEligibility === 'with-purchase' ? find.price || 'Free with purchase' : null
   const validSource = find.sourceUrl && /^https?:\/\//i.test(find.sourceUrl) ? find.sourceUrl : null
 
   return (
@@ -149,7 +154,8 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
         <div className="mb-6 flex flex-wrap gap-2">
           <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1 ring-black/10">{categoryName}</span>
           {expired && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">EXPIRED</span>}
-          {isFree && !expired && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">FREE</span>}
+          {isBirthday && birthdayPrice && !expired && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">{birthdayPrice}</span>}
+          {isFree && !expired && !birthdayPrice && <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">FREE</span>}
           {find.tags?.map((tag) => <span key={tag} className="rounded-full bg-white px-3 py-1 text-xs text-black/65 ring-1 ring-black/10">{tag.replaceAll('-', ' ')}</span>)}
         </div>
 
@@ -163,7 +169,7 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
         </div>
         {find.summary && <p className="mt-6 max-w-3xl text-lg leading-8 text-black/65">{find.summary}</p>}
 
-        <div className="mt-10 overflow-hidden rounded-3xl bg-neutral-100">
+        {(!isBirthday || find.imageUrl) && <div className="mt-10 overflow-hidden rounded-3xl bg-neutral-100">
           {find.imageUrl ? (
             <img src={find.imageUrl} alt={find.imageAlt || find.title} className="max-h-[560px] w-full object-cover" />
           ) : (
@@ -171,7 +177,7 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
               {find.type === 'freebie' ? '🎁' : find.type === 'deal' ? '💰' : find.type === 'event' ? '📅' : find.type === 'food' ? '🍜' : '✨'}
             </div>
           )}
-        </div>
+        </div>}
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="space-y-10">
@@ -216,6 +222,12 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
           <aside className="h-fit rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold">At a glance</h2>
             <dl className="mt-5 space-y-5 text-sm">
+              {isBirthday && find.birthdayWindow && (
+                <div><dt className="font-semibold">Birthday claim window</dt><dd className="mt-1 text-black/65">{find.birthdayWindow}</dd></div>
+              )}
+              {isBirthday && find.birthdayVerifiedAt && (
+                <div><dt className="font-semibold">Last verified</dt><dd className="mt-1 text-black/65">{new Intl.DateTimeFormat('en-CA', {timeZone: 'UTC', dateStyle: 'medium'}).format(new Date(find.birthdayVerifiedAt))}</dd></div>
+              )}
               {(find.startDate || find.endDate) && (
                 <div>
                   <dt className="font-semibold">📅 When</dt>
@@ -227,7 +239,7 @@ export default async function FindDetailPage({params}: {params: Promise<{slug: s
               {(isFree || find.price || find.admissionType) && (
                 <div>
                   <dt className="font-semibold">💰 Admission / price</dt>
-                  <dd className="mt-1 text-black/65">{isFree ? 'Free' : find.price || admissionNames[find.admissionType || ''] || 'See official details'}</dd>
+                  <dd className="mt-1 text-black/65">{birthdayPrice || (isFree ? 'Free' : find.price || admissionNames[find.admissionType || ''] || 'See official details')}</dd>
                 </div>
               )}
               {find.bookingType && (

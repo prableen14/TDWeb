@@ -1,3 +1,4 @@
+import {newsletterOpen} from '@/lib/newsletter-public'
 import type {Metadata} from 'next'
 import {Manrope} from 'next/font/google'
 import Header from '../components/Header'
@@ -39,7 +40,7 @@ export default function RootLayout({children}: Readonly<{children: React.ReactNo
       <body className={manrope.variable}>
         <Header />
         {children}
-        <Footer year={new Date().getFullYear()} />
+        <Footer year={new Date().getFullYear()} newsletterEnabled={newsletterOpen()} />
       </body>
     </html>
   )

@@ -37,7 +37,7 @@ const sections = [
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc400]'
 const footerLink = `inline-flex min-h-9 items-center rounded-sm text-sm text-white/75 transition-colors hover:text-[#ffc400] ${focus}`
 
-export default function Footer({year}: {year: number}) {
+export default function Footer({year, newsletterEnabled = false}: {year: number; newsletterEnabled?: boolean}) {
   const pathname = usePathname()
   if (pathname === '/studio' || pathname?.startsWith('/studio/')) return null
 
@@ -80,7 +80,15 @@ export default function Footer({year}: {year: number}) {
                     </li>
                   ))}
                   {section.title === 'Toronto Finds' && (
-                    <li><a href="mailto:discountstoronto@gmail.com" className={footerLink}>Contact Us</a></li>
+                    <>
+                      <li><a href="mailto:discountstoronto@gmail.com" className={footerLink}>Contact Us</a></li>
+                      {newsletterEnabled && (
+                        <>
+                          <li><Link href="/newsletter" className={footerLink}>Weekly Newsletter</Link></li>
+                          <li><Link href="/newsletter/privacy" className={footerLink}>Newsletter Privacy</Link></li>
+                        </>
+                      )}
+                    </>
                   )}
                 </ul>
               </div>

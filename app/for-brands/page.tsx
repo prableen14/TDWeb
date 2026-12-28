@@ -1,5 +1,4 @@
 import type {Metadata} from 'next'
-import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'For Brands | Collaborate With Toronto Discounts',
@@ -149,7 +148,7 @@ export default function ForBrandsPage() {
       <section id="our-work" className="bg-[#101010] px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#ffb800]">Selected collaborations</p>
-          <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">Content we've created with brands.</h2>
+          <h2 className="mt-3 text-4xl font-extrabold md:text-5xl">Content we&apos;ve created with brands.</h2>
           <p className="mt-4 max-w-2xl text-white/60">A selection of restaurant launches, brand partnerships, media previews and Toronto experiences from our portfolio.</p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {campaigns.map(campaign=>(
@@ -185,16 +184,15 @@ export default function ForBrandsPage() {
       </section>
       <section className="px-6 py-24 text-center">
         <div className="mx-auto max-w-4xl rounded-3xl border border-[#ffc400]/40 bg-[#141414] px-6 py-16">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-[#ffb800]">Let's collaborate</p>
+          <p className="text-xs font-extrabold uppercase tracking-widest text-[#ffb800]">Let&apos;s collaborate</p>
           <h2 className="mt-4 text-4xl font-extrabold">Planning something exciting in Toronto?</h2>
-          <p className="mx-auto mt-5 max-w-xl text-white/60">We'd love to hear about your upcoming launch, campaign, event or brand activation.</p>
+          <p className="mx-auto mt-5 max-w-xl text-white/60">We&apos;d love to hear about your upcoming launch, campaign, event or brand activation.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a href="mailto:discountstoronto@gmail.com?subject=Toronto%20Discounts%20Collaboration" className="rounded-full bg-[#ffc400] px-6 py-3 font-bold text-black">Start a collaboration</a>
             <a href="https://www.instagram.com/torontodiscounts/" target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#ffc400] px-6 py-3 font-bold">View Instagram</a>
           </div>
         </div>
       </section>
-      <div className="px-6 pb-8 text-center text-xs text-white/45">Toronto Discounts is the social media community behind this portfolio. <Link href="/" className="underline">Explore Toronto Finds</Link>.</div>
     </main>
   )
 }

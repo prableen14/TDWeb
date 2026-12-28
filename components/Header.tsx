@@ -22,6 +22,10 @@ const nearMe = `shrink-0 whitespace-nowrap rounded-full bg-black px-3 py-2.5 tex
 
 type Menu = 'freebies' | 'whats-on'
 
+function supportsDesktopHover(pointerType: string) {
+  return pointerType === 'mouse' && window.matchMedia('(min-width: 80rem) and (hover: hover) and (pointer: fine)').matches
+}
+
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<Menu | null>(null)
@@ -42,8 +46,17 @@ export default function Header() {
         setMobileOpen(false)
       }
     }
+    function onDocumentKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key === 'Escape' && !headerRef.current?.contains(document.activeElement)) {
+        setOpenMenu(null)
+      }
+    }
     document.addEventListener('pointerdown', onPointerDown)
-    return () => document.removeEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onDocumentKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onDocumentKeyDown)
+    }
   }, [])
 
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -65,11 +78,23 @@ export default function Header() {
     const trigger = id === 'freebies' ? freebiesTrigger : whatsOnTrigger
 
     return (
-      <li className="relative" onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
-          setOpenMenu((current) => current === id ? null : current)
-        }
-      }}>
+      <li
+        className="relative"
+        onPointerEnter={(event) => {
+          if (supportsDesktopHover(event.pointerType)) setOpenMenu(id)
+        }}
+        onPointerLeave={(event) => {
+          if (supportsDesktopHover(event.pointerType) &&
+              !event.currentTarget.querySelector('ul')?.contains(document.activeElement)) {
+            setOpenMenu((current) => current === id ? null : current)
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setOpenMenu((current) => current === id ? null : current)
+          }
+        }}
+      >
         <button
           ref={trigger}
           type="button"

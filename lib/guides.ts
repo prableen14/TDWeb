@@ -45,7 +45,7 @@ export const getGuide = cache(async (slug: string) => sanityClient.fetch<Guide |
   }`, {slug}, options,
 ))
 
-const findProjection = `_id, title, "slug": slug.current, type, summary, isFree, price, startDate, endDate,
+const findProjection = `_id, title, "slug": slug.current, type, summary, isFree, price, birthdayEligibility, startDate, endDate,
   "brandLogoUrl": brand->logo.asset->url, "brandName": brand->name,
   "imageUrl": coalesce(image.asset->url, brand->image.asset->url, locations[0]->image.asset->url),
   "imageAlt": select(defined(image.asset) => image.alt, defined(brand->image.asset) => brand->image.alt, defined(locations[0]->image.asset) => locations[0]->image.alt, null),
@@ -78,7 +78,7 @@ export async function getRelatedFinds(guide: Guide): Promise<FindCardData[]> {
   }
   if (!filters[mode]) return []
   const finds = await sanityClient.fetch<ActiveFind[]>(
-    `*[_type == "find" && defined(slug.current) && (!defined(endDate) || dateTime(endDate) >= dateTime(now())) && (${filters[mode]})]
+    `*[_type == "find" && defined(slug.current) && (!defined(endDate) || dateTime(endDate) >= dateTime(now())) && (${filters[mode]}) ${mode === "manual" ? "" : '&& !("birthday-freebie" in coalesce(tags, []))'}]
       | order(coalesce(startDate, _createdAt) asc) { ${findProjection} }`,
     mode === 'manual' ? {ids} : {}, options,
   )

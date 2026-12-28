@@ -6,7 +6,7 @@ const query = `*[_type == "find" && defined(slug.current) && (!defined(endDate) 
   title match $term || summary match $term || pt::text(description) match $term ||
   brand->name match $term || type match $term
 )] | order(_createdAt desc)[0...60] {
-  _id, title, "slug": slug.current, type, summary, isFree, price, startDate,
+  _id, title, "slug": slug.current, type, summary, isFree, price, birthdayEligibility, startDate,
   "brandLogoUrl": brand->logo.asset->url,
   "brandName": brand->name,
   "imageUrl": coalesce(image.asset->url, brand->image.asset->url, locations[0]->image.asset->url),

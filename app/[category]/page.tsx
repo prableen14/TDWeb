@@ -13,7 +13,7 @@ const categories = {
   'pop-ups': {type: 'pop-up', title: 'Pop-Ups in Toronto & the GTA', description: 'Explore upcoming brand activations, sampling pop-ups, limited-time experiences and launches in Toronto & the GTA.'},
 } as const
 
-const query = `*[_type == "find" && defined(slug.current) && (type == $type || ($type == "pop-up" && "pop-up" in tags)) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(startDate desc, _createdAt desc)[0...60] {
+const query = `*[_type == "find" && defined(slug.current) && !("birthday-freebie" in coalesce(tags, [])) && (type == $type || ($type == "pop-up" && "pop-up" in tags)) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(startDate desc, _createdAt desc)[0...60] {
   _id, title, "slug": slug.current, type, summary, isFree, price, startDate,
   "brandLogoUrl": brand->logo.asset->url,
   "brandName": brand->name,
@@ -44,6 +44,12 @@ export default async function CategoryPage({params}: {params: Promise<{category:
         <Link href="/" className="text-sm font-semibold text-black/60 hover:underline">← Back to home</Link>
         <h1 className="mt-8 text-4xl font-bold tracking-tight md:text-5xl">{info.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-black/60">{info.description}</p>
+        {(category === 'freebies' || category === 'deals') && (
+          <Link href="/birthday-freebies" className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#fff1cc] p-6">
+            <div><h2 className="text-xl font-bold">Birthday Freebies 🎂</h2><p className="mt-1 text-sm text-black/70">Explore year-round birthday gifts, meals, drinks and treats.</p></div>
+            <span className="text-sm font-semibold">Browse rewards →</span>
+          </Link>
+        )}
         {finds.length ? (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {finds.map((find) => <FindCard key={find._id} find={find} />)}

@@ -1,6 +1,8 @@
 
 import Link from 'next/link'
 import FindCard from '@/components/FindCard'
+import BirthdayCard from '@/components/BirthdayCard'
+import {getBirthdayFinds, type BirthdayFind} from '@/lib/birthday-finds'
 import GuideCard from '@/components/GuideCard'
 import {getGuides, type GuideSummary} from '@/lib/guides'
 import {sanityClient} from '@/sanity/lib/sanity'
@@ -27,6 +29,7 @@ type Find = {
 
 const categories = [
   {name: 'Freebies', emoji: '🎁', href: '/freebies'},
+  {name: 'Birthday Freebies', emoji: '🎂', href: '/birthday-freebies'},
   {name: 'Deals', emoji: '💰', href: '/deals'},
   {name: 'Events', emoji: '📅', href: '/events'},
   {name: 'Food & Drinks', emoji: '🍜', href: '/food'},
@@ -36,6 +39,7 @@ const categories = [
 const findsQuery = `*[
   _type == "find" &&
   defined(slug.current) &&
+  !("birthday-freebie" in coalesce(tags, [])) &&
   (!defined(endDate) || dateTime(endDate) >= dateTime(now()))
 ] | order(_createdAt desc)[0...150] {
   _id,
@@ -75,6 +79,13 @@ export default async function Home() {
     guides = (await getGuides()).slice(0, 3)
   } catch (error) {
     console.error('Failed to load Guides:', error)
+  }
+
+  let birthdayFinds: BirthdayFind[] = []
+  try {
+    birthdayFinds = (await getBirthdayFinds()).filter(find => find.birthdayEligibility === "standard").slice(0, 3)
+  } catch (error) {
+    console.error("Failed to load birthday rewards:", error)
   }
 
   const today = torontoDay(new Date())
@@ -212,6 +223,20 @@ export default async function Home() {
         ) : (
           <div className="rounded-2xl border border-black/10 bg-white p-10 text-black/60">New Finds coming soon!</div>
         )}
+      </section>
+
+      {/* BIRTHDAY FREEBIES */}
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Birthday Freebies 🎂</h2>
+            <p className="mt-3 text-black/60">Discover free birthday treats, drinks and gifts across Toronto &amp; the GTA.</p>
+          </div>
+          <Link href="/birthday-freebies" className="text-sm font-semibold hover:underline">View all birthday rewards →</Link>
+        </div>
+        {birthdayFinds.length > 0 && <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {birthdayFinds.map(find => <BirthdayCard key={find._id} find={find} />)}
+        </div>}
       </section>
 
       {/* GUIDES */}

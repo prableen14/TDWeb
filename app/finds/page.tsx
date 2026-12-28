@@ -3,7 +3,7 @@ import FindCard, {type FindCardData} from '@/components/FindCard'
 import {sanityClient} from '@/sanity/lib/sanity'
 
 const query = `*[_type == "find" && defined(slug.current) && (!defined(endDate) || dateTime(endDate) >= dateTime(now()))] | order(_createdAt desc)[0...60] {
-  _id, title, "slug": slug.current, type, summary, isFree, price, startDate,
+  _id, title, "slug": slug.current, type, summary, isFree, price, birthdayEligibility, startDate,
   "brandLogoUrl": brand->logo.asset->url,
   "brandName": brand->name,
   "imageUrl": coalesce(image.asset->url, brand->image.asset->url, locations[0]->image.asset->url),
